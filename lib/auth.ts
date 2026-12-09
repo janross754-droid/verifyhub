@@ -2,7 +2,7 @@ import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
 import { Pool } from "pg";
 
-const pool = new Pool({
+export const dbPool = new Pool({
   connectionString: process.env.DATABASE_URL,
   max: 5,
   idleTimeoutMillis: 10000,
@@ -10,7 +10,7 @@ const pool = new Pool({
 });
 
 export const auth = betterAuth({
-  database: pool,
+  database: dbPool,
   baseURL: process.env.BETTER_AUTH_URL,
   secret: process.env.BETTER_AUTH_SECRET,
   trustedOrigins: [
