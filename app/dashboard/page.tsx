@@ -2,6 +2,7 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
+import SignOutButton from "@/components/sign-out-button";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +11,7 @@ export default async function DashboardPage() {
   if (!session) redirect("/login");
   return (
     <main className="dashboard-shell">
-      <nav className="nav wrap"><Link className="brand" href="/"><span className="brand-mark">V</span> Verify<span>Hub</span></Link><form action="/api/auth/sign-out" method="post"><button className="login" type="submit">Sign out</button></form></nav>
+      <nav className="nav wrap"><Link className="brand" href="/"><span className="brand-mark">V</span> Verify<span>Hub</span></Link><SignOutButton /></nav>
       <section className="dashboard-content wrap">
         <div className="eyebrow">YOUR WORKSPACE</div>
         <h1>Welcome, {session.user.name}.</h1>
