@@ -17,7 +17,9 @@ export default async function AdminPage() {
       (SELECT COUNT(*)::int FROM public.verification_orders) AS total_orders,
       (SELECT COUNT(*)::int FROM public.abuse_events) AS risk_events,
       (SELECT COUNT(*)::int FROM public.countries WHERE enabled = true) AS enabled_countries,
-      (SELECT COUNT(*)::int FROM public.verification_services WHERE enabled = true) AS enabled_services
+      (SELECT COUNT(*)::int FROM public.verification_services WHERE enabled = true) AS enabled_services,
+      (SELECT COUNT(*)::int FROM public.supplier_webhook_events) AS webhook_events,
+      (SELECT COUNT(*)::int FROM public.supplier_webhook_events WHERE processing_status = 'failed') AS failed_webhooks
   `);
   const metrics = result.rows[0];
 
@@ -27,7 +29,9 @@ export default async function AdminPage() {
     { label: "Verification orders", value: metrics.total_orders, note: "Recorded order count" },
     { label: "Risk events", value: metrics.risk_events, note: "Events awaiting review" },
     { label: "Enabled countries", value: metrics.enabled_countries, note: "Country availability controls" },
-    { label: "Enabled services", value: metrics.enabled_services, note: "Permitted service catalogue" }
+    { label: "Enabled services", value: metrics.enabled_services, note: "Permitted service catalogue" },
+    { label: "Webhook events", value: metrics.webhook_events, note: "Supplier callbacks recorded" },
+    { label: "Failed webhooks", value: metrics.failed_webhooks, note: "Events requiring investigation" }
   ];
 
   return (
