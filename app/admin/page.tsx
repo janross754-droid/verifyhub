@@ -65,7 +65,9 @@ export default async function AdminPage() {
   const routes = routeResult.rows;
   const orders = orderResult.rows;
   const webhooks = webhookResult.rows;
-  const risks = riskResult.rows;\n  const countries = countryResult.rows;\n  const services = serviceResult.rows;
+  const risks = riskResult.rows;
+  const countries = countryResult.rows;
+  const services = serviceResult.rows;
 
   const cards = [
     { label: "Supplier routes", value: metrics.supplier_routes, note: "Configured in the database" },
