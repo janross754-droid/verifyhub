@@ -58,7 +58,9 @@ export default async function AdminPage() {
       FROM public.abuse_events
       ORDER BY created_at DESC
       LIMIT 20
-    `)
+    `),
+    dbPool.query(`SELECT id, name, iso_code, enabled FROM public.countries ORDER BY name`),
+    dbPool.query(`SELECT id, name, enabled FROM public.verification_services ORDER BY name`)
   ]);
   const routes = routeResult.rows;
   const orders = orderResult.rows;
