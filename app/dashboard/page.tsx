@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
+import { auth, dbPool } from "@/lib/auth";
 import SignOutButton from "@/components/sign-out-button";
 
 export const dynamic = "force-dynamic";
@@ -9,9 +9,11 @@ export const dynamic = "force-dynamic";
 export default async function DashboardPage() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/login");
+  const roleResult = await dbPool.query(`SELECT role FROM public."user" WHERE id = $1 LIMIT 1`, [session.user.id]);
+  const isAdmin = roleResult.rows[0]?.role === "admin";
   return (
     <main className="dashboard-shell">
-      <nav className="nav wrap"><Link className="brand" href="/"><span className="brand-mark">V</span> Verify<span>Hub</span></Link><SignOutButton /></nav>
+      <nav className="nav wrap"><Link className="brand" href="/"><span className="brand-mark">V</span> Verify<span>Hub</span></Link><div className="nav-actions">{isAdmin && <Link className="login" href="/admin">Admin Control Centre</Link>}<SignOutButton /></div></nav>
       <section className="dashboard-content wrap">
         <div className="eyebrow">YOUR WORKSPACE</div>
         <h1>Welcome to VerifyHub.</h1>
