@@ -23,6 +23,13 @@ export default async function AdminPage() {
       (SELECT COUNT(*)::int FROM public.supplier_webhook_events WHERE processing_status = 'failed') AS failed_webhooks
   `);
   const metrics = result.rows[0];
+  const customerResult = await dbPool.query(`
+    SELECT id, name, email, role, "createdAt"
+    FROM public."user"
+    ORDER BY "createdAt" DESC
+    LIMIT 50
+  `);
+  const customers = customerResult.rows;
 
   const cards = [
     { label: "Supplier routes", value: metrics.supplier_routes, note: "Configured in the database" },
@@ -53,6 +60,26 @@ export default async function AdminPage() {
               <p>{card.note}</p>
             </article>
           ))}
+        </div>
+        <div className="dashboard-panel">
+          <span className="mini-label">CUSTOMER ACCOUNTS</span>
+          <h2>Registered accounts ({customers.length})</h2>
+          {customers.length === 0 ? <p>No customer accounts have been created yet.</p> : (
+            <div className="table-wrap">
+              <table>
+                <thead><tr><th>Email</th><th>Role</th><th>Joined</th></tr></thead>
+                <tbody>
+                  {customers.map((customer: { id: string; name: string | null; email: string; role: string; createdAt: Date | string }) => (
+                    <tr key={customer.id}>
+                      <td>{customer.email}</td>
+                      <td>{customer.role}</td>
+                      <td>{new Date(customer.createdAt).toLocaleDateString("en-GB")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
         <div className="dashboard-panel">
           <span className="mini-label">INTEGRATION STATUS</span>
