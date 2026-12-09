@@ -30,6 +30,39 @@ export default async function AdminPage() {
     LIMIT 50
   `);
   const customers = customerResult.rows;
+  const [routeResult, orderResult, webhookResult, riskResult] = await Promise.all([
+    dbPool.query(`
+      SELECT r.id, r.supplier_name, c.name AS country, s.name AS service,
+             r.supplier_cost, r.customer_price, r.currency, r.enabled
+      FROM public.supplier_routes r
+      LEFT JOIN public.countries c ON c.id = r.country_id
+      LEFT JOIN public.verification_services s ON s.id = r.service_id
+      ORDER BY r.created_at DESC
+      LIMIT 20
+    `),
+    dbPool.query(`
+      SELECT id, status, price, currency, created_at
+      FROM public.verification_orders
+      ORDER BY created_at DESC
+      LIMIT 20
+    `),
+    dbPool.query(`
+      SELECT supplier_name, event_type, processing_status, received_at
+      FROM public.supplier_webhook_events
+      ORDER BY received_at DESC
+      LIMIT 20
+    `),
+    dbPool.query(`
+      SELECT event_type, risk_level, created_at
+      FROM public.abuse_events
+      ORDER BY created_at DESC
+      LIMIT 20
+    `)
+  ]);
+  const routes = routeResult.rows;
+  const orders = orderResult.rows;
+  const webhooks = webhookResult.rows;
+  const risks = riskResult.rows;
 
   const cards = [
     { label: "Supplier routes", value: metrics.supplier_routes, note: "Configured in the database" },
@@ -79,6 +112,54 @@ export default async function AdminPage() {
                 </tbody>
               </table>
             </div>
+          )}
+        </div>
+        <div className="dashboard-panel">
+          <span className="mini-label">SUPPLIER ROUTES</span>
+          <h2>Configured routes ({routes.length})</h2>
+          {routes.length === 0 ? <p>No supplier routes configured. Live inventory remains off.</p> : (
+            <div className="table-wrap"><table>
+              <thead><tr><th>Supplier</th><th>Country</th><th>Service</th><th>Cost</th><th>Customer price</th><th>Status</th></tr></thead>
+              <tbody>{routes.map((route: { id: string; supplier_name: string; country: string | null; service: string | null; supplier_cost: string | number; customer_price: string | number; currency: string; enabled: boolean }) => (
+                <tr key={route.id}><td>{route.supplier_name}</td><td>{route.country || "—"}</td><td>{route.service || "—"}</td><td>{route.currency} {route.supplier_cost}</td><td>{route.currency} {route.customer_price}</td><td>{route.enabled ? "Enabled" : "Disabled"}</td></tr>
+              ))}</tbody>
+            </table></div>
+          )}
+        </div>
+        <div className="dashboard-panel">
+          <span className="mini-label">RECENT ORDERS</span>
+          <h2>Verification activity ({orders.length})</h2>
+          {orders.length === 0 ? <p>No verification orders have been placed.</p> : (
+            <div className="table-wrap"><table>
+              <thead><tr><th>Order</th><th>Status</th><th>Amount</th><th>Created</th></tr></thead>
+              <tbody>{orders.map((order: { id: string; status: string; price: string | number; currency: string; created_at: Date | string }) => (
+                <tr key={order.id}><td>{order.id.slice(0, 8)}</td><td>{order.status}</td><td>{order.currency} {order.price}</td><td>{new Date(order.created_at).toLocaleString("en-GB")}</td></tr>
+              ))}</tbody>
+            </table></div>
+          )}
+        </div>
+        <div className="dashboard-panel">
+          <span className="mini-label">SUPPLIER WEBHOOKS</span>
+          <h2>Recent callbacks ({webhooks.length})</h2>
+          {webhooks.length === 0 ? <p>No supplier webhook callbacks received.</p> : (
+            <div className="table-wrap"><table>
+              <thead><tr><th>Supplier</th><th>Event</th><th>Processing</th><th>Received</th></tr></thead>
+              <tbody>{webhooks.map((event: { supplier_name: string; event_type: string; processing_status: string; received_at: Date | string }, index: number) => (
+                <tr key={index}><td>{event.supplier_name}</td><td>{event.event_type}</td><td>{event.processing_status}</td><td>{new Date(event.received_at).toLocaleString("en-GB")}</td></tr>
+              ))}</tbody>
+            </table></div>
+          )}
+        </div>
+        <div className="dashboard-panel">
+          <span className="mini-label">SAFETY REVIEW</span>
+          <h2>Recent risk events ({risks.length})</h2>
+          {risks.length === 0 ? <p>No abuse or risk events recorded.</p> : (
+            <div className="table-wrap"><table>
+              <thead><tr><th>Event</th><th>Risk</th><th>Time</th></tr></thead>
+              <tbody>{risks.map((event: { event_type: string; risk_level: string; created_at: Date | string }, index: number) => (
+                <tr key={index}><td>{event.event_type}</td><td>{event.risk_level}</td><td>{new Date(event.created_at).toLocaleString("en-GB")}</td></tr>
+              ))}</tbody>
+            </table></div>
           )}
         </div>
         <div className="dashboard-panel">
