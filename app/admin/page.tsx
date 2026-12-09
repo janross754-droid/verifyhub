@@ -8,7 +8,8 @@ export const dynamic = "force-dynamic";
 export default async function AdminPage() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/login");
-  if ((session.user as typeof session.user & { role?: string }).role !== "admin") redirect("/dashboard");
+  const roleResult = await dbPool.query(`SELECT role FROM public."user" WHERE id = $1 LIMIT 1`, [session.user.id]);
+  if (roleResult.rows[0]?.role !== "admin") redirect("/dashboard");
 
   const result = await dbPool.query(`
     SELECT
