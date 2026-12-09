@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
+import { auth, dbPool } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -9,5 +9,57 @@ export default async function AdminPage() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/login");
   if ((session.user as typeof session.user & { role?: string }).role !== "admin") redirect("/dashboard");
-  return <main className="dashboard-shell"><nav className="nav wrap"><Link className="brand" href="/"><span className="brand-mark">V</span> Verify<span>Hub</span></Link><span className="status">Admin access</span></nav><section className="dashboard-content wrap"><div className="eyebrow">ADMINISTRATION</div><h1>Control centre</h1><p className="hero-text">Admin access is protected. Supplier connections, customer support, pricing, transactions and abuse review will be added in controlled stages.</p><div className="dashboard-grid"><article className="dashboard-panel"><h2>Supplier routes</h2><p>Disabled until approved supplier credentials and permitted use are verified.</p></article><article className="dashboard-panel"><h2>Payments</h2><p>No customer payments are currently enabled.</p></article><article className="dashboard-panel"><h2>Risk review</h2><p>Abuse-event storage is prepared; review tools are not yet active.</p></article></div></section></main>;
+
+  const result = await dbPool.query(`
+    SELECT
+      (SELECT COUNT(*)::int FROM public.supplier_routes) AS supplier_routes,
+      (SELECT COUNT(*)::int FROM public.supplier_routes WHERE enabled = true) AS enabled_routes,
+      (SELECT COUNT(*)::int FROM public.verification_orders) AS total_orders,
+      (SELECT COUNT(*)::int FROM public.abuse_events) AS risk_events,
+      (SELECT COUNT(*)::int FROM public.countries WHERE enabled = true) AS enabled_countries,
+      (SELECT COUNT(*)::int FROM public.verification_services WHERE enabled = true) AS enabled_services
+  `);
+  const metrics = result.rows[0];
+
+  const cards = [
+    { label: "Supplier routes", value: metrics.supplier_routes, note: "Configured in the database" },
+    { label: "Live routes", value: metrics.enabled_routes, note: "Only enable after supplier approval" },
+    { label: "Verification orders", value: metrics.total_orders, note: "Recorded order count" },
+    { label: "Risk events", value: metrics.risk_events, note: "Events awaiting review" },
+    { label: "Enabled countries", value: metrics.enabled_countries, note: "Country availability controls" },
+    { label: "Enabled services", value: metrics.enabled_services, note: "Permitted service catalogue" }
+  ];
+
+  return (
+    <main className="dashboard-shell">
+      <nav className="nav wrap">
+        <Link className="brand" href="/"><span className="brand-mark">V</span> Verify<span>Hub</span></Link>
+        <Link className="login" href="/dashboard">Customer dashboard</Link>
+      </nav>
+      <section className="dashboard-content wrap">
+        <div className="eyebrow">ADMINISTRATION</div>
+        <h1>VerifyHub control centre</h1>
+        <p className="hero-text">Operational overview. Live ordering and payments remain disabled until supplier approval, service permissions and payment checks are complete.</p>
+        <div className="dashboard-grid">
+          {cards.map((card) => (
+            <article className="dashboard-panel" key={card.label}>
+              <span className="mini-label">{card.label.toUpperCase()}</span>
+              <h2>{card.value}</h2>
+              <p>{card.note}</p>
+            </article>
+          ))}
+        </div>
+        <div className="dashboard-panel">
+          <span className="mini-label">INTEGRATION STATUS</span>
+          <h2>Supplier connection not configured</h2>
+          <p>No supplier credentials or live number inventory are connected. Add only a provider that explicitly authorises the intended verification use cases and provides a documented API.</p>
+          <h2>Payments disabled</h2>
+          <p>Customer deposits, purchases and payouts are not available. No real funds can be collected or withdrawn through this dashboard.</p>
+          <h2>Safety controls</h2>
+          <p>Use only consent-based and authorised verification. Do not offer services intended to bypass platform security, impersonate users, or access accounts without permission.</p>
+        </div>
+        <p className="dashboard-note"><Link href="/terms">Terms of service</Link> · <Link href="/privacy">Privacy policy</Link></p>
+      </section>
+    </main>
+  );
 }
