@@ -14,7 +14,7 @@ export default async function DashboardPage() {
       <nav className="nav wrap"><Link className="brand" href="/"><span className="brand-mark">V</span> Verify<span>Hub</span></Link><SignOutButton /></nav>
       <section className="dashboard-content wrap">
         <div className="eyebrow">YOUR WORKSPACE</div>
-        <h1>Welcome, {session.user.name}.</h1>
+        <h1>Welcome to VerifyHub.</h1>
         <p className="hero-text">Your VerifyHub account is ready. Supplier-confirmed number availability and ordering will appear here once approved integrations are active.</p>
         <div className="dashboard-grid">
           <article className="dashboard-panel"><span className="mini-label">ACCOUNT</span><h2>Profile</h2><p>{session.user.email}</p><small>Signed in securely</small></article>
