@@ -2,6 +2,7 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth, dbPool } from "@/lib/auth";
+import { setCountryStatus, setServiceStatus } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -30,7 +31,7 @@ export default async function AdminPage() {
     LIMIT 50
   `);
   const customers = customerResult.rows;
-  const [routeResult, orderResult, webhookResult, riskResult] = await Promise.all([
+  const [routeResult, orderResult, webhookResult, riskResult, countryResult, serviceResult] = await Promise.all([
     dbPool.query(`
       SELECT r.id, r.supplier_name, c.name AS country, s.name AS service,
              r.supplier_cost, r.customer_price, r.currency, r.enabled
@@ -62,7 +63,7 @@ export default async function AdminPage() {
   const routes = routeResult.rows;
   const orders = orderResult.rows;
   const webhooks = webhookResult.rows;
-  const risks = riskResult.rows;
+  const risks = riskResult.rows;\n  const countries = countryResult.rows;\n  const services = serviceResult.rows;
 
   const cards = [
     { label: "Supplier routes", value: metrics.supplier_routes, note: "Configured in the database" },
