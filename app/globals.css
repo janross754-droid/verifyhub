@@ -139,3 +139,76 @@
 .safety-links{display:flex;gap:18px;margin-top:18px}.safety-links a,.customer-footer a{font-size:10px;color:#138457;text-decoration:none;font-weight:700}
 .customer-footer{display:flex;justify-content:space-between;padding:18px 2px;color:#9aa59e;font-size:9px}
 @media(max-width:760px){.customer-nav{height:70px}.customer-nav-actions{gap:11px}.nav-account{display:none}.customer-dashboard{padding-top:30px}.customer-heading{align-items:flex-start;flex-direction:column}.customer-heading h1{font-size:39px}.customer-account-chip{width:100%}.customer-status-banner{align-items:flex-start}.coming-soon-label{font-size:7px;padding:7px}.customer-stat-grid{grid-template-columns:1fr;gap:10px}.customer-stat-card{padding:16px 18px}.customer-stat-card>strong{margin-top:8px}.customer-panel{padding:18px}.customer-order-row{grid-template-columns:1fr auto;gap:9px}.order-status{grid-column:1;grid-row:2;margin-left:43px}.order-amount{grid-column:2;grid-row:1/3}.customer-lower-grid{grid-template-columns:1fr}.customer-footer{padding-bottom:24px}}
+
+
+/* Customer workspace refresh */
+.customer-nav-links{display:flex;align-items:center;gap:25px}
+.customer-nav-links a{font-size:11px;color:#75857b;text-decoration:none;font-weight:600}
+.customer-nav-links a:hover{color:#12865a}
+.nav-user{display:flex;align-items:center;gap:8px;font-size:10px;color:#53665a}
+.nav-user-avatar{width:29px;height:29px;border-radius:10px;background:#e5f4ea;color:#13875b;display:grid;place-items:center;font:800 12px Manrope}
+.customer-welcome{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 0 29px}
+.customer-welcome h1{font:800 clamp(35px,5vw,50px)/1.08 Manrope;letter-spacing:-2.7px;color:#142b21;margin:15px 0 9px}
+.customer-welcome>div:first-child>p{margin:0;color:#78877e;font-size:13px;line-height:1.7}
+.welcome-account{display:flex;align-items:center;gap:11px;padding:11px 14px;background:#fff;border:1px solid #e4ece6;border-radius:15px;min-width:225px;box-shadow:0 7px 22px #193b2910}
+.welcome-avatar{width:39px;height:39px;border-radius:13px;background:#e5f5eb;color:#13875a;display:grid;place-items:center;font:800 16px Manrope}
+.welcome-account b,.welcome-account small{display:block}
+.welcome-account b{font-size:11px;color:#294334}
+.welcome-account small{font-size:9px;color:#89968e;margin-top:4px}
+.customer-launch-banner{display:flex;align-items:center;gap:17px;padding:22px 24px;border-radius:19px;background:linear-gradient(112deg,#123b30,#17664c);color:white;box-shadow:0 15px 34px #143f2d20;margin-bottom:18px}
+.launch-symbol{width:43px;height:43px;flex:0 0 43px;border-radius:14px;background:#ffffff18;display:grid;place-items:center;color:#b8edcf;font-size:22px}
+.launch-copy{min-width:0}
+.launch-kicker{font-size:8px;letter-spacing:1.7px;font-weight:800;color:#a9dfc0}
+.launch-copy h2{font:700 17px Manrope;margin:7px 0 5px;color:#fff}
+.launch-copy p{font-size:10px;line-height:1.7;color:#d0e4d8;margin:0;max-width:690px}
+.launch-status{margin-left:auto;white-space:nowrap;border:1px solid #ffffff35;color:#d5f2df;border-radius:30px;padding:8px 11px;font-size:8px;font-weight:800;letter-spacing:1px}
+.customer-section{margin:28px 0 18px}
+.customer-section-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:15px}
+.customer-section-heading h2{font:800 23px Manrope;letter-spacing:-.7px;margin:8px 0 5px;color:#1a3327}
+.customer-section-heading p{font-size:10px;color:#849188;margin:0;line-height:1.6}
+.preview-tag{font-size:8px;font-weight:800;letter-spacing:1px;color:#8b9a90;background:#edf4ef;border-radius:30px;padding:8px 11px;white-space:nowrap}
+.service-preview-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:13px}
+.service-preview-card{min-height:205px;padding:20px;background:#fff;border:1px solid #e5ece7;border-radius:17px;box-shadow:0 7px 22px #183b2910;display:flex;flex-direction:column;align-items:flex-start}
+.service-featured{background:linear-gradient(145deg,#f1f8f3,#fff)}
+.service-icon{width:35px;height:35px;border-radius:11px;background:#e8f5ec;color:#14875b;display:grid;place-items:center;font-size:18px;margin-bottom:15px}
+.service-label{font-size:8px;font-weight:800;letter-spacing:1.2px;color:#8a998f}
+.service-preview-card h3{font:700 14px/1.35 Manrope;color:#203a2c;margin:8px 0 7px}
+.service-preview-card p{font-size:10px;line-height:1.7;color:#7e8c82;margin:0 0 14px}
+.service-disabled{margin-top:auto;display:inline-flex;align-items:center;gap:7px;padding:7px 9px;border-radius:8px;background:#f3f6f3;color:#8b968e;font-size:8px;font-weight:700}
+.service-disabled i{font-style:normal;color:#d19a39}
+.service-text-link{margin-top:auto;font-size:9px;color:#12865a;text-decoration:none;font-weight:800}
+.customer-stat-grid{gap:13px}
+.customer-stat-card{box-shadow:0 7px 22px #183b290c}
+.customer-panel{box-shadow:0 7px 22px #183b290c}
+.account-pending{color:#a77727}
+.customer-footer{border-top:1px solid #e7eee8;margin-top:12px;padding-top:20px}
+@media(max-width:760px){
+ .customer-nav{height:68px}
+ .customer-nav-links{display:none}
+ .customer-nav-actions{gap:12px}
+ .nav-user{display:none}
+ .customer-welcome{align-items:flex-start;flex-direction:column;padding-top:10px}
+ .customer-welcome h1{font-size:39px;letter-spacing:-2px}
+ .welcome-account{width:100%}
+ .customer-launch-banner{align-items:flex-start;padding:18px;gap:12px}
+ .launch-symbol{width:36px;height:36px;flex-basis:36px}
+ .launch-copy h2{font-size:15px;line-height:1.4}
+ .launch-status{display:none}
+ .customer-stat-grid{grid-template-columns:1fr;gap:9px}
+ .customer-stat-card{padding:15px 17px}
+ .customer-stat-card>strong{margin:7px 0 2px}
+ .customer-section{margin-top:25px}
+ .customer-section-heading{align-items:flex-start}
+ .customer-section-heading h2{font-size:21px}
+ .service-preview-grid{grid-template-columns:1fr}
+ .service-preview-card{min-height:unset;padding:18px}
+ .service-preview-card p{max-width:420px}
+ .service-disabled,.service-text-link{margin-top:10px}
+ .customer-panel{padding:18px}
+}
+@media(min-width:761px) and (max-width:980px){
+ .customer-nav-links{gap:13px}
+ .nav-user span:last-child{display:none}
+ .service-preview-grid{grid-template-columns:1fr 1fr}
+ .service-featured{grid-column:span 2}
+}
