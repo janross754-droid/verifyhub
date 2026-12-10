@@ -14,6 +14,14 @@ type OrderRow = {
   created_at: Date | string;
 };
 
+type WalletRow = {
+  id: string;
+  entry_type: string;
+  amount: string | number;
+  currency: string;
+  created_at: Date | string;
+};
+
 function money(value: string | number, currency: string) {
   const amount = Number(value);
   const code = currency.trim() || "USD";
@@ -33,7 +41,7 @@ export default async function DashboardPage() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/login");
 
-  const [userResult, orderResult, countResult, countryResult, serviceResult] = await Promise.all([
+  const [userResult, orderResult, countResult, countryResult, serviceResult, walletResult, walletBalanceResult] = await Promise.all([
     dbPool.query(`SELECT role, "emailVerified", "createdAt" FROM public."user" WHERE id = $1 LIMIT 1`, [session.user.id]),
     dbPool.query(`
       SELECT id, status, price, currency, created_at
@@ -48,7 +56,25 @@ export default async function DashboardPage() {
       WHERE customer_ref = $1
     `, [session.user.id]),
     dbPool.query(`SELECT id, name, iso2 FROM public.countries WHERE enabled = true ORDER BY name`),
-    dbPool.query(`SELECT id, name FROM public.verification_services WHERE enabled = true ORDER BY name`)
+    dbPool.query(`SELECT id, name FROM public.verification_services WHERE enabled = true ORDER BY name`),
+    dbPool.query(`
+      SELECT id, entry_type, amount, currency, created_at
+      FROM public.wallet_ledger
+      WHERE customer_ref = $1
+      ORDER BY created_at DESC
+      LIMIT 10
+    `, [session.user.id]),
+    dbPool.query(`
+      SELECT COALESCE(SUM(
+        CASE
+          WHEN entry_type IN ('deposit', 'refund') THEN amount
+          WHEN entry_type = 'purchase' THEN -amount
+          ELSE amount
+        END
+      ), 0)::numeric(12,2) AS balance
+      FROM public.wallet_ledger
+      WHERE customer_ref = $1 AND currency = 'GHS'
+    `, [session.user.id])
   ]);
 
   const user = userResult.rows[0];
@@ -57,6 +83,8 @@ export default async function DashboardPage() {
   const totalOrders = Number(countResult.rows[0]?.total ?? 0);
   const countries = countryResult.rows as { id: string; name: string; iso2: string }[];
   const services = serviceResult.rows as { id: string; name: string }[];
+  const walletEntries = walletResult.rows as WalletRow[];
+  const walletBalance = Number(walletBalanceResult.rows[0]?.balance ?? 0);
   const firstName = (session.user.name || "there").trim().split(/\\s+/)[0] || "there";
   const initial = firstName.charAt(0).toUpperCase();
 
@@ -121,6 +149,38 @@ export default async function DashboardPage() {
           <div className="builder-action-row"><span><i /> Live ordering is currently locked</span><button type="button" disabled>Continue to purchase</button></div>
         </section>
 
+        <section className="customer-panel wallet-panel" id="wallet" aria-labelledby="wallet-heading">
+          <div className="wallet-panel-top">
+            <div>
+              <div className="eyebrow">YOUR VERIFYHUB WALLET</div>
+              <h2 id="wallet-heading">Wallet balance</h2>
+              <p>Your personal account balance, separate from supplier funds.</p>
+            </div>
+            <span className="wallet-balance-icon">₵</span>
+          </div>
+          <div className="wallet-balance-row">
+            <div><span>AVAILABLE BALANCE</span><strong>{money(walletBalance, "GHS")}</strong><small>Ghana cedis · live from your wallet ledger</small></div>
+            <button className="wallet-fund-button" type="button" disabled title="Online deposits are not enabled yet">Add funds <span>↗</span></button>
+          </div>
+          <div className="wallet-history-heading"><b>Recent wallet activity</b><span>{walletEntries.length} recent entries</span></div>
+          {walletEntries.length === 0 ? (
+            <div className="wallet-empty"><span>◇</span><div><b>No wallet transactions yet</b><p>Your verified deposits, purchases and refunds will appear here.</p></div></div>
+          ) : (
+            <div className="wallet-activity-list">
+              {walletEntries.map((entry) => {
+                const positive = entry.entry_type === "deposit" || entry.entry_type === "refund" || (entry.entry_type === "adjustment" && Number(entry.amount) >= 0);
+                const value = Math.abs(Number(entry.amount));
+                return <div className="wallet-activity-row" key={entry.id}>
+                  <span className={positive ? "wallet-entry-icon positive" : "wallet-entry-icon"}>{positive ? "+" : "−"}</span>
+                  <span className="wallet-entry-copy"><b>{entry.entry_type.replace(/[_-]+/g, " ")}</b><small>{new Date(entry.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</small></span>
+                  <strong className={positive ? "wallet-positive" : "wallet-negative"}>{positive ? "+" : "−"}{money(value, entry.currency)}</strong>
+                </div>;
+              })}
+            </div>
+          )}
+          <div className="wallet-notice"><span>i</span> Online top-ups are temporarily unavailable. Your balance only changes after a verified wallet transaction.</div>
+        </section>
+
         <div className="customer-stat-grid">
           <article className="customer-stat-card">
             <div className="stat-card-top"><span>YOUR ORDERS</span><span className="stat-icon">▤</span></div>
@@ -132,7 +192,7 @@ export default async function DashboardPage() {
           </article>
           <article className="customer-stat-card">
             <div className="stat-card-top"><span>WALLET</span><span className="stat-icon">◇</span></div>
-            <strong className="stat-word">Not active</strong><small>Deposits and payments are disabled</small>
+            <strong>{money(walletBalance, "GHS")}</strong><small>Available customer wallet balance</small>
           </article>
         </div>
 
