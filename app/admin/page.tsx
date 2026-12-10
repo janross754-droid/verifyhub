@@ -27,7 +27,7 @@ export default async function AdminPage() {
   const metrics = result.rows[0];
   const [customerResult, customerCountResult] = await Promise.all([
     dbPool.query(`
-      SELECT id, name, email, role, "createdAt"
+      SELECT id, name, email, role, "emailVerified", "createdAt"
       FROM public."user"
       ORDER BY "createdAt" DESC
       LIMIT 50
@@ -112,12 +112,14 @@ export default async function AdminPage() {
             <p>Showing the latest {customers.length} accounts. Total registered: {totalCustomers}.</p>
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Email</th><th>Role</th><th>Joined</th></tr></thead>
+                <thead><tr><th>Account</th><th>Email</th><th>Role</th><th>Email status</th><th>Joined</th></tr></thead>
                 <tbody>
-                  {customers.map((customer: { id: string; name: string | null; email: string; role: string; createdAt: Date | string }) => (
+                  {customers.map((customer: { id: string; name: string | null; email: string; role: string; emailVerified: boolean; createdAt: Date | string }) => (
                     <tr key={customer.id}>
+                      <td>{customer.name || "Unnamed account"}</td>
                       <td>{customer.email}</td>
                       <td>{customer.role}</td>
+                      <td>{customer.emailVerified ? "Verified" : "Not verified"}</td>
                       <td>{new Date(customer.createdAt).toLocaleDateString("en-GB")}</td>
                     </tr>
                   ))}
