@@ -58,7 +58,7 @@ export default async function DashboardPage() {
       FROM public.verification_orders
       WHERE customer_ref = $1
     `, [session.user.id]),
-    dbPool.query(`SELECT id, name, iso2 FROM public.countries WHERE enabled = true ORDER BY name`),
+    dbPool.query(`SELECT id, name, iso2, flag FROM public.countries WHERE enabled = true ORDER BY name`),
     dbPool.query(`SELECT id, name FROM public.verification_services WHERE enabled = true ORDER BY name`),
     dbPool.query(`
       SELECT id, entry_type, amount, currency, created_at
@@ -85,7 +85,7 @@ export default async function DashboardPage() {
   const isAdmin = user?.role === "admin";
   const orders = orderResult.rows as OrderRow[];
   const totalOrders = Number(countResult.rows[0]?.total ?? 0);
-  const countries = countryResult.rows as { id: string; name: string; iso2: string }[];
+  const countries = countryResult.rows as { id: string; name: string; iso2: string; flag: string | null }[];
   const services = serviceResult.rows as { id: string; name: string }[];
   const walletEntries = walletResult.rows as WalletRow[];
   const walletBalances = walletBalanceResult.rows as WalletBalanceRow[];
@@ -140,7 +140,7 @@ export default async function DashboardPage() {
             <label className="builder-field"><span>1. Select country</span>
               <select defaultValue="" disabled={countries.length === 0}>
                 <option value="">{countries.length ? "Choose a country" : "No countries enabled yet"}</option>
-                {countries.map((country) => <option value={country.iso2} key={country.id}>{country.name}</option>)}
+                {countries.map((country) => <option value={country.iso2} key={country.id}>{country.flag ? `${country.flag} ` : ""}{country.name}</option>)}
               </select>
             </label>
             <label className="builder-field"><span>2. Select service</span>
