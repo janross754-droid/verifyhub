@@ -14,7 +14,7 @@ type OrderRow = {
   created_at: Date | string;
 };
 
-type WalletRow = {
+type WalletBalanceRow = { currency: string; balance: string | number };\n\ntype WalletRow = {
   id: string;
   entry_type: string;
   amount: string | number;
@@ -84,7 +84,7 @@ export default async function DashboardPage() {
   const countries = countryResult.rows as { id: string; name: string; iso2: string }[];
   const services = serviceResult.rows as { id: string; name: string }[];
   const walletEntries = walletResult.rows as WalletRow[];
-  const walletBalance = Number(walletBalanceResult.rows[0]?.balance ?? 0);
+  const walletBalances = walletBalanceResult.rows as WalletBalanceRow[];\n  const balanceFor = (currency: string) => Number(walletBalances.find((row) => row.currency === currency)?.balance ?? 0);
   const firstName = (session.user.name || "there").trim().split(/\\s+/)[0] || "there";
   const initial = firstName.charAt(0).toUpperCase();
 
@@ -128,7 +128,7 @@ export default async function DashboardPage() {
 
         <section className="customer-panel order-builder" aria-labelledby="start-order-heading">
           <div className="customer-panel-heading">
-            <div><div className="eyebrow">START A VERIFICATION</div><h2 id="start-order-heading">Choose your country and service</h2><p>Only enabled catalogue entries are shown. Purchases stay locked until SafeCode checks are complete.</p></div>
+            <div><div className="eyebrow">START A VERIFICATION</div><h2 id="start-order-heading">Choose your country and service</h2><p>Choose Ghana or Nigeria and a service. Prices and wallet balances are shown in the selected market currency when live supplier checks are complete.</p></div>
             <span className="preview-tag">SETUP PREVIEW</span>
           </div>
           <div className="order-builder-grid">
@@ -156,10 +156,10 @@ export default async function DashboardPage() {
               <h2 id="wallet-heading">Wallet balance</h2>
               <p>Your personal account balance, separate from supplier funds.</p>
             </div>
-            <span className="wallet-balance-icon">₵</span>
+            <span className="wallet-balance-icon">₵ / ₦</span>
           </div>
           <div className="wallet-balance-row">
-            <div><span>AVAILABLE BALANCE</span><strong>{money(walletBalance, "GHS")}</strong><small>Ghana cedis · live from your wallet ledger</small></div>
+            <div className="wallet-market-balances"><div><span>GHANA WALLET</span><strong>{money(balanceFor("GHS"), "GHS")}</strong><small>Ghana cedi (GHS)</small></div><div><span>NIGERIA WALLET</span><strong>{money(balanceFor("NGN"), "NGN")}</strong><small>Nigerian naira (NGN)</small></div></div>
             <button className="wallet-fund-button" type="button" disabled title="Online deposits are not enabled yet">Add funds <span>↗</span></button>
           </div>
           <div className="wallet-history-heading"><b>Recent wallet activity</b><span>{walletEntries.length} recent entries</span></div>
@@ -192,7 +192,7 @@ export default async function DashboardPage() {
           </article>
           <article className="customer-stat-card">
             <div className="stat-card-top"><span>WALLET</span><span className="stat-icon">◇</span></div>
-            <strong>{money(walletBalance, "GHS")}</strong><small>Available customer wallet balance</small>
+            <strong>{money(balanceFor("GHS"), "GHS")}</strong><small>Ghana wallet balance · Nigeria wallet shown above</small>
           </article>
         </div>
 
@@ -209,10 +209,10 @@ export default async function DashboardPage() {
               <span className="service-disabled">Not available yet <i>•</i> Supplier checks in progress</span>
             </article>
             <article className="service-preview-card">
-              <span className="service-icon">◎</span><span className="service-label">SUPPORTED COUNTRIES</span>
+              <span className="service-icon">◎</span><span className="service-label">GHANA & NIGERIA</span>
               <h3>Clear country availability</h3>
               <p>Only countries with confirmed supplier inventory will be listed for ordering.</p>
-              <span className="service-disabled">Availability not loaded</span>
+              <span className="service-disabled">Ghana and Nigeria markets</span>
             </article>
             <article className="service-preview-card">
               <span className="service-icon">◷</span><span className="service-label">ORDER TRACKING</span>
