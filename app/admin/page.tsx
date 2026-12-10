@@ -25,13 +25,17 @@ export default async function AdminPage() {
       (SELECT COUNT(*)::int FROM public.supplier_webhook_events WHERE processing_status = 'failed') AS failed_webhooks
   `);
   const metrics = result.rows[0];
-  const customerResult = await dbPool.query(`
-    SELECT id, name, email, role, "createdAt"
-    FROM public."user"
-    ORDER BY "createdAt" DESC
-    LIMIT 50
-  `);
+  const [customerResult, customerCountResult] = await Promise.all([
+    dbPool.query(`
+      SELECT id, name, email, role, "createdAt"
+      FROM public."user"
+      ORDER BY "createdAt" DESC
+      LIMIT 50
+    `),
+    dbPool.query(`SELECT COUNT(*)::int AS total FROM public."user"`)
+  ]);
   const customers = customerResult.rows;
+  const totalCustomers = Number(customerCountResult.rows[0]?.total ?? 0);
   const [routeResult, orderResult, webhookResult, riskResult, countryResult, serviceResult] = await Promise.all([
     dbPool.query(`
       SELECT r.id, r.supplier_name, c.name AS country, s.name AS service,
@@ -74,7 +78,7 @@ export default async function AdminPage() {
     { label: "Supplier routes", value: metrics.supplier_routes, note: "Configured in the database" },
     { label: "Live routes", value: metrics.enabled_routes, note: "Only enable after supplier approval" },
     { label: "Verification orders", value: metrics.total_orders, note: "Recorded order count" },
-    { label: "Risk events", value: metrics.risk_events, note: "Events awaiting review" },
+    { label: "Risk events", value: metrics.risk_events, note: "Recorded safety events" },
     { label: "Enabled countries", value: metrics.enabled_countries, note: "Country availability controls" },
     { label: "Enabled services", value: metrics.enabled_services, note: "Permitted service catalogue" },
     { label: "Webhook events", value: metrics.webhook_events, note: "Supplier callbacks recorded" },
@@ -102,8 +106,10 @@ export default async function AdminPage() {
         </div>
         <div className="dashboard-panel">
           <span className="mini-label">CUSTOMER ACCOUNTS</span>
-          <h2>Registered accounts ({customers.length})</h2>
+          <h2>Registered accounts ({totalCustomers})</h2>
           {customers.length === 0 ? <p>No customer accounts have been created yet.</p> : (
+            <>
+            <p>Showing the latest {customers.length} accounts. Total registered: {totalCustomers}.</p>
             <div className="table-wrap">
               <table>
                 <thead><tr><th>Email</th><th>Role</th><th>Joined</th></tr></thead>
@@ -118,6 +124,7 @@ export default async function AdminPage() {
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </div>
         <div className="dashboard-panel">
