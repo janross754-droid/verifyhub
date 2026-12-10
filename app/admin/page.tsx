@@ -168,6 +168,7 @@ export default async function AdminPage() {
             </table></div>
           )}
         </div>
+        <SafeCodeSandboxPanel />
         <div className="dashboard-panel">
           <span className="mini-label">INTEGRATION STATUS</span>
           <h2>Supplier connection not configured</h2>
