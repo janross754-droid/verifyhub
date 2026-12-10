@@ -14,7 +14,9 @@ type OrderRow = {
   created_at: Date | string;
 };
 
-type WalletBalanceRow = { currency: string; balance: string | number };\n\ntype WalletRow = {
+type WalletBalanceRow = { currency: string; balance: string | number };
+
+type WalletRow = {
   id: string;
   entry_type: string;
   amount: string | number;
@@ -85,7 +87,8 @@ export default async function DashboardPage() {
   const countries = countryResult.rows as { id: string; name: string; iso2: string }[];
   const services = serviceResult.rows as { id: string; name: string }[];
   const walletEntries = walletResult.rows as WalletRow[];
-  const walletBalances = walletBalanceResult.rows as WalletBalanceRow[];\n  const balanceFor = (currency: string) => Number(walletBalances.find((row) => row.currency === currency)?.balance ?? 0);
+  const walletBalances = walletBalanceResult.rows as WalletBalanceRow[];
+  const balanceFor = (currency: string) => Number(walletBalances.find((row) => row.currency === currency)?.balance ?? 0);
   const firstName = (session.user.name || "there").trim().split(/\\s+/)[0] || "there";
   const initial = firstName.charAt(0).toUpperCase();
 
