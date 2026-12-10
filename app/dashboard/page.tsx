@@ -65,7 +65,7 @@ export default async function DashboardPage() {
       LIMIT 10
     `, [session.user.id]),
     dbPool.query(`
-      SELECT COALESCE(SUM(
+      SELECT currency, COALESCE(SUM(
         CASE
           WHEN entry_type IN ('deposit', 'refund') THEN amount
           WHEN entry_type = 'purchase' THEN -amount
@@ -73,7 +73,8 @@ export default async function DashboardPage() {
         END
       ), 0)::numeric(12,2) AS balance
       FROM public.wallet_ledger
-      WHERE customer_ref = $1 AND currency = 'GHS'
+      WHERE customer_ref = $1 AND currency IN ('GHS', 'NGN')
+      GROUP BY currency
     `, [session.user.id])
   ]);
 
