@@ -168,6 +168,27 @@ export default async function AdminPage() {
             </table></div>
           )}
         </div>
+        <div className="dashboard-panel">
+          <span className="mini-label">MARKET CONFIGURATION</span>
+          <h2>Country availability</h2>
+          <p>These are the markets configured for the customer workspace. A country being enabled does not mean supplier inventory or purchasing is live.</p>
+          <div className="table-wrap"><table>
+            <thead><tr><th>Country</th><th>Code</th><th>Workspace status</th></tr></thead>
+            <tbody>{countries.map((country: { id: number; name: string; iso2: string; enabled: boolean }) => (
+              <tr key={country.id}><td>{country.name}</td><td>{country.iso2}</td><td>{country.enabled ? "Enabled" : "Disabled"}</td></tr>
+            ))}</tbody>
+          </table></div>
+          <h2>Service catalogue</h2>
+          <p>Services remain disabled until their permitted use, market availability, pricing and supplier authorisation have been reviewed.</p>
+          {services.length === 0 ? <p>No services are configured.</p> : (
+            <div className="table-wrap"><table>
+              <thead><tr><th>Service</th><th>Status</th></tr></thead>
+              <tbody>{services.map((service: { id: number; name: string; enabled: boolean }) => (
+                <tr key={service.id}><td>{service.name}</td><td>{service.enabled ? "Enabled" : "Disabled"}</td></tr>
+              ))}</tbody>
+            </table></div>
+          )}
+        </div>
         <SafeCodeSandboxPanel />
         <div className="dashboard-panel">
           <span className="mini-label">INTEGRATION STATUS</span>
