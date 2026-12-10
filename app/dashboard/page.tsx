@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth, dbPool } from "@/lib/auth";
 import SignOutButton from "@/components/sign-out-button";
+import WalletMarketSwitcher from "@/components/wallet-market-switcher";
 
 export const dynamic = "force-dynamic";
 
@@ -160,10 +161,10 @@ export default async function DashboardPage() {
               <h2 id="wallet-heading">Wallet balance</h2>
               <p>Your personal account balance, separate from supplier funds.</p>
             </div>
-            <span className="wallet-balance-icon">₵ / ₦</span>
+            <span className="wallet-balance-icon">WALLET</span>
           </div>
           <div className="wallet-balance-row">
-            <div className="wallet-market-balances"><div><span>GHANA WALLET</span><strong>{money(balanceFor("GHS"), "GHS")}</strong><small>Ghana cedi (GHS)</small></div><div><span>NIGERIA WALLET</span><strong>{money(balanceFor("NGN"), "NGN")}</strong><small>Nigerian naira (NGN)</small></div></div>
+            <WalletMarketSwitcher ghanaBalance={balanceFor("GHS")} nigeriaBalance={balanceFor("NGN")} />
             <button className="wallet-fund-button" type="button" disabled title="Online deposits are not enabled yet">Add funds <span>↗</span></button>
           </div>
           <div className="wallet-history-heading"><b>Recent wallet activity</b><span>{walletEntries.length} recent entries</span></div>
@@ -196,7 +197,7 @@ export default async function DashboardPage() {
           </article>
           <article className="customer-stat-card">
             <div className="stat-card-top"><span>WALLET</span><span className="stat-icon">◇</span></div>
-            <strong>{money(balanceFor("GHS"), "GHS")}</strong><small>Ghana wallet balance · Nigeria wallet shown above</small>
+            <strong>2 markets</strong><small>Choose Ghana or Nigeria in your wallet panel</small>
           </article>
         </div>
 
