@@ -336,3 +336,6 @@ main.dashboard-shell{min-height:100vh;background:#f4f7f4;color:#182d23;padding-b
 .wallet-notice{display:flex;align-items:center;gap:8px;margin-top:15px;padding:11px 12px;border-radius:9px;background:#f7f9f7;color:#849087;font-size:9px;line-height:1.5}
 .wallet-notice span{width:16px;height:16px;flex:0 0 16px;border-radius:50%;background:#e7eee8;color:#64766a;display:grid;place-items:center;font-weight:800}
 @media(max-width:760px){.wallet-panel{padding:18px}.wallet-balance-row{align-items:flex-start;flex-direction:column}.wallet-fund-button{width:100%}.wallet-balance-row strong{font-size:31px}}
+
+/* Dual-market wallet balances */
+.wallet-market-balances{display:flex;gap:34px;flex-wrap:wrap}.wallet-market-balances>div{display:grid;gap:5px}.wallet-market-balances>div>span{font-size:10px;letter-spacing:1px;color:#829087;font-weight:700}.wallet-market-balances strong{font:800 27px Manrope;color:#183c2f}.wallet-market-balances small{font-size:11px;color:#89968f}@media(max-width:560px){.wallet-market-balances{gap:22px}.wallet-market-balances strong{font-size:23px}}
