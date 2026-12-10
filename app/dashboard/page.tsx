@@ -90,7 +90,7 @@ export default async function DashboardPage() {
   const walletEntries = walletResult.rows as WalletRow[];
   const walletBalances = walletBalanceResult.rows as WalletBalanceRow[];
   const balanceFor = (currency: string) => Number(walletBalances.find((row) => row.currency === currency)?.balance ?? 0);
-  const firstName = (session.user.name || "there").trim().split(/\\s+/)[0] || "there";
+  const firstName = (session.user.name || "there").trim().split(/\s+/)[0] || "there";
   const initial = firstName.charAt(0).toUpperCase();
 
   return (
