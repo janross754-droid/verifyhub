@@ -126,30 +126,30 @@ export default async function DashboardPage() {
           <div className="launch-copy">
             <span className="launch-kicker">VERIFYHUB SERVICE UPDATE</span>
             <h2>Your workspace is ready. Ordering is coming soon.</h2>
-            <p>We’re finishing supplier and delivery checks. Number availability and purchases will appear here only when confirmed. You won’t be charged while ordering is disabled.</p>
+            <p>Your account and wallet workspace is available to review. Service features remain disabled until authorised use, provider approval and safety checks are complete. No purchases or charges can be made while ordering is disabled.</p>
           </div>
           <span className="launch-status">PRE-LAUNCH</span>
         </div>
 
         <section className="customer-panel order-builder" aria-labelledby="start-order-heading">
           <div className="customer-panel-heading">
-            <div><div className="eyebrow">START A VERIFICATION</div><h2 id="start-order-heading">Choose your country and service</h2><p>Choose Ghana or Nigeria and a service. Prices and wallet balances are shown in the selected market currency when live supplier checks are complete.</p></div>
+            <div><div className="eyebrow">AUTHORISED WORKFLOWS</div><h2 id="start-order-heading">Explore supported markets</h2><p>Ghana and Nigeria are available as account markets. Any future service must be approved for lawful, authorised use and verified before it appears here.</p></div>
             <span className="preview-tag">SETUP PREVIEW</span>
           </div>
           <div className="order-builder-grid">
-            <label className="builder-field"><span>1. Select country</span>
+            <label className="builder-field"><span>1. Select market</span>
               <select defaultValue="" disabled={countries.length === 0}>
                 <option value="">{countries.length ? "Choose a country" : "No countries enabled yet"}</option>
                 {countries.map((country) => <option value={country.iso2} key={country.id}>{country.flag ? `${country.flag} ` : ""}{country.name}</option>)}
               </select>
             </label>
-            <label className="builder-field"><span>2. Select service</span>
+            <label className="builder-field"><span>2. Service availability</span>
               <select defaultValue="" disabled={services.length === 0}>
-                <option value="">{services.length ? "Choose a service" : "No services enabled yet"}</option>
+                <option value="">{services.length ? "Choose a service" : "No approved services yet"}</option>
                 {services.map((service) => <option value={service.id} key={service.id}>{service.name}</option>)}
               </select>
             </label>
-            <div className="builder-price"><span>PRICE</span><strong>Shown before purchase</strong><small>Live supplier pricing not connected</small></div>
+            <div className="builder-price"><span>PRICE</span><strong>Shown before purchase</strong><small>No approved services</small></div>
           </div>
           <div className="builder-action-row"><span><i /> Live ordering is currently locked</span><button type="button" disabled>Continue to purchase</button></div>
         </section>
@@ -208,21 +208,21 @@ export default async function DashboardPage() {
           </div>
           <div className="service-preview-grid">
             <article className="service-preview-card service-featured">
-              <span className="service-icon">✉</span><span className="service-label">SMS VERIFICATION</span>
-              <h3>Receive a verification message</h3>
-              <p>When enabled, choose a supported service and country, then follow your order in real time.</p>
+              <span className="service-icon">✉</span><span className="service-label">AUTHORISED VERIFICATION</span>
+              <h3>Verify users in your own services</h3>
+              <p>For approved first-party workflows, manage verification activity for services you own or are authorised to operate.</p>
               <span className="service-disabled">Not available yet <i>•</i> Supplier checks in progress</span>
             </article>
             <article className="service-preview-card">
               <span className="service-icon">◎</span><span className="service-label">GHANA & NIGERIA</span>
               <h3>Clear country availability</h3>
-              <p>Only countries with confirmed supplier inventory will be listed for ordering.</p>
+              <p>Market availability does not mean a service is approved or available.</p>
               <span className="service-disabled">Ghana and Nigeria markets</span>
             </article>
             <article className="service-preview-card">
               <span className="service-icon">◷</span><span className="service-label">ORDER TRACKING</span>
               <h3>Know what’s happening</h3>
-              <p>Follow order status and view received messages from your private workspace.</p>
+              <p>Review status updates for approved workflows from your private workspace.</p>
               <a className="service-text-link" href="#orders">View order history ↗</a>
             </article>
           </div>
@@ -236,7 +236,7 @@ export default async function DashboardPage() {
           {orders.length === 0 ? (
             <div className="customer-empty-state">
               <div className="empty-order-icon">▤</div><b>No orders yet</b>
-              <p>Once ordering is available, your orders, status updates and received messages will appear here.</p>
+              <p>Approved activity and status updates will appear here when those features are enabled.</p>
               <span className="disabled-action">New orders are temporarily unavailable</span>
             </div>
           ) : (
@@ -263,7 +263,7 @@ export default async function DashboardPage() {
           <section className="customer-panel safety-panel">
             <div className="safety-panel-icon">✳</div><div className="eyebrow">PRIVACY & SAFETY</div>
             <h2>Your security matters.</h2>
-            <p>Keep your password private. Use VerifyHub only for lawful verification that you are authorised to complete. Never share sensitive messages or account access.</p>
+            <p>Keep your password private. Use VerifyHub only for verification in services you own or are authorised to operate. Do not use it to bypass another platform’s account-security or identity checks.</p>
             <div className="safety-links"><Link href="/privacy">Privacy policy ↗</Link><Link href="/terms">Terms of service ↗</Link></div>
           </section>
         </div>
