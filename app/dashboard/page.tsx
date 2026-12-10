@@ -33,7 +33,7 @@ export default async function DashboardPage() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/login");
 
-  const [userResult, orderResult, countResult] = await Promise.all([
+  const [userResult, orderResult, countResult, countryResult, serviceResult] = await Promise.all([
     dbPool.query(`SELECT role, "emailVerified", "createdAt" FROM public."user" WHERE id = $1 LIMIT 1`, [session.user.id]),
     dbPool.query(`
       SELECT id, status, price, currency, created_at
@@ -46,13 +46,17 @@ export default async function DashboardPage() {
       SELECT COUNT(*)::int AS total
       FROM public.verification_orders
       WHERE customer_ref = $1
-    `, [session.user.id])
+    `, [session.user.id]),
+    dbPool.query(`SELECT id, name, iso2 FROM public.countries WHERE enabled = true ORDER BY name`),
+    dbPool.query(`SELECT id, name FROM public.verification_services WHERE enabled = true ORDER BY name`)
   ]);
 
   const user = userResult.rows[0];
   const isAdmin = user?.role === "admin";
   const orders = orderResult.rows as OrderRow[];
   const totalOrders = Number(countResult.rows[0]?.total ?? 0);
+  const countries = countryResult.rows as { id: string; name: string; iso2: string }[];
+  const services = serviceResult.rows as { id: string; name: string }[];
   const firstName = (session.user.name || "there").trim().split(/\\s+/)[0] || "there";
   const initial = firstName.charAt(0).toUpperCase();
 
@@ -93,6 +97,29 @@ export default async function DashboardPage() {
           </div>
           <span className="launch-status">PRE-LAUNCH</span>
         </div>
+
+        <section className="customer-panel order-builder" aria-labelledby="start-order-heading">
+          <div className="customer-panel-heading">
+            <div><div className="eyebrow">START A VERIFICATION</div><h2 id="start-order-heading">Choose your country and service</h2><p>Only enabled catalogue entries are shown. Purchases stay locked until SafeCode checks are complete.</p></div>
+            <span className="preview-tag">SETUP PREVIEW</span>
+          </div>
+          <div className="order-builder-grid">
+            <label className="builder-field"><span>1. Select country</span>
+              <select defaultValue="" disabled={countries.length === 0}>
+                <option value="">{countries.length ? "Choose a country" : "No countries enabled yet"}</option>
+                {countries.map((country) => <option value={country.iso2} key={country.id}>{country.name}</option>)}
+              </select>
+            </label>
+            <label className="builder-field"><span>2. Select service</span>
+              <select defaultValue="" disabled={services.length === 0}>
+                <option value="">{services.length ? "Choose a service" : "No services enabled yet"}</option>
+                {services.map((service) => <option value={service.id} key={service.id}>{service.name}</option>)}
+              </select>
+            </label>
+            <div className="builder-price"><span>PRICE</span><strong>Shown before purchase</strong><small>Live supplier pricing not connected</small></div>
+          </div>
+          <div className="builder-action-row"><span><i /> Live ordering is currently locked</span><button type="button" disabled>Continue to purchase</button></div>
+        </section>
 
         <div className="customer-stat-grid">
           <article className="customer-stat-card">
