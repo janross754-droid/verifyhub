@@ -339,3 +339,17 @@ main.dashboard-shell{min-height:100vh;background:#f4f7f4;color:#182d23;padding-b
 
 /* Dual-market wallet balances */
 .wallet-market-balances{display:flex;gap:34px;flex-wrap:wrap}.wallet-market-balances>div{display:grid;gap:5px}.wallet-market-balances>div>span{font-size:10px;letter-spacing:1px;color:#829087;font-weight:700}.wallet-market-balances strong{font:800 27px Manrope;color:#183c2f}.wallet-market-balances small{font-size:11px;color:#89968f}@media(max-width:560px){.wallet-market-balances{gap:22px}.wallet-market-balances strong{font-size:23px}}
+
+
+/* Separate market wallet selector: only one currency is displayed at a time */
+.wallet-market-switcher{display:grid;gap:16px;width:100%;max-width:440px}
+.wallet-market-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border:1px solid #e4ece6;border-radius:12px;background:#f7faf7}
+.wallet-market-tabs button{min-height:39px;border:0;border-radius:8px;background:transparent;color:#78877d;font:700 10px 'DM Sans',sans-serif;cursor:pointer}
+.wallet-market-tabs button.active{background:#fff;color:#176a45;box-shadow:0 2px 8px #183b2910}
+.wallet-selected-market{display:grid;gap:6px;padding:17px 18px;border:1px solid #e5eee7;border-radius:12px;background:#fff}
+.wallet-selected-market>span{font-size:9px;letter-spacing:1.2px;color:#849288;font-weight:800}
+.wallet-selected-market strong{font:800 32px Manrope;color:#173d2c;letter-spacing:-1px}
+.wallet-selected-market small{font-size:10px;color:#87948b}
+.wallet-balance-row{align-items:flex-start}
+.wallet-balance-row>.wallet-market-switcher{flex:1}
+@media(max-width:560px){.wallet-market-switcher{max-width:none}.wallet-market-tabs button{font-size:9px}.wallet-selected-market strong{font-size:29px}}
