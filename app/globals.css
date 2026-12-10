@@ -251,3 +251,36 @@ main.dashboard-shell{min-height:100vh;background:#f4f7f4;color:#182d23;padding-b
  .dashboard-shell h1{font-size:31px}
  .dashboard-shell .hero-text{font-size:12px}
 }
+
+
+/* SafeCode-inspired clean landing-page finish */
+.site-home{background:#fff;color:#172d22}
+.site-home .home-nav{border-bottom:1px solid #e9efeb}
+.site-home .home-hero{min-height:520px;gap:52px}
+.site-home .home-copy h1{font-size:clamp(46px,5.5vw,66px);line-height:1.08;letter-spacing:-3.4px;color:#172d22}
+.site-home .home-copy .hero-text{font-size:14px;line-height:1.85;color:#748278}
+.site-home .home-visual{min-height:420px}
+.site-home .visual-glow{background:radial-gradient(circle,#e7f4eb 0%,#f2f8f3 55%,transparent 72%)}
+.site-home .phone-card{border-radius:18px;border-color:#e5eee7;box-shadow:0 20px 60px #183b2914;transform:none}
+.site-home .phone-balance{background:#f1f7f2;color:#183b2b}
+.site-home .phone-balance span,.site-home .phone-balance small{color:#7a8b80;opacity:1}
+.site-home .phone-balance strong{color:#173c2b}
+.site-home .phone-balance .wallet-icon{background:#e1f1e6}
+.site-home .activity-empty{border-color:#dce9df}
+.site-home .float-chip{border-radius:10px;box-shadow:0 10px 28px #183b2910}
+.site-home .notice-band{background:#f4f8f4;border-color:#e7eee8}
+.site-home .home-section{padding-top:82px;padding-bottom:82px}
+.site-home .section-top h2,.site-home .process-section h2,.site-home .trust-section h2{letter-spacing:-1.7px}
+.site-home .market-card{border-radius:12px;box-shadow:none;transition:border-color .2s,transform .2s}
+.site-home .market-card:hover{border-color:#b8ddc6;transform:translateY(-2px)}
+.site-home .process-section{background:#f5f8f5}
+.site-home .process-grid article{background:#fff;border:1px solid #e7eee8;border-radius:14px;padding:22px;min-height:220px}
+.site-home .trust-section{padding-top:78px;padding-bottom:78px}
+.site-home .footer{min-height:84px}
+@media(max-width:760px){
+ .site-home .home-hero{gap:0;padding-top:10px;padding-bottom:38px}
+ .site-home .home-copy h1{font-size:49px;letter-spacing:-2.8px}
+ .site-home .home-visual{min-height:380px}
+ .site-home .home-section{padding-top:65px;padding-bottom:65px}
+ .site-home .process-grid article{min-height:unset}
+}
