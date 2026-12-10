@@ -1,12 +1,8 @@
 import Link from "next/link";
 
 const markets = [
-  { flag: "🇺🇸", name: "United States", code: "US" },
-  { flag: "🇬🇧", name: "United Kingdom", code: "GB" },
   { flag: "🇬🇭", name: "Ghana", code: "GH" },
-  { flag: "🇨🇦", name: "Canada", code: "CA" },
-  { flag: "🇩🇪", name: "Germany", code: "DE" },
-  { flag: "🇫🇷", name: "France", code: "FR" }
+  { flag: "🇳🇬", name: "Nigeria", code: "NG" }
 ];
 
 export default function Home() {
@@ -43,8 +39,8 @@ export default function Home() {
       <section className="notice-band wrap"><span className="notice-mark">i</span><p><b>Service preview:</b> Live number inventory and purchases are not available yet. We’ll show availability only after a supplier confirms it.</p></section>
 
       <section className="home-section wrap" id="countries">
-        <div className="section-top"><div><div className="eyebrow">MARKET COVERAGE</div><h2>Designed to grow<br />across borders.</h2></div><p>These are planned markets, not a claim of live stock. Supported countries will appear here as approved supplier connections become available.</p></div>
-        <div className="market-grid">{markets.map((m) => <div className="market-card" key={m.code}><span className="market-flag">{m.flag}</span><span><b>{m.name}</b><small>{m.code} · Planned market</small></span><span className="market-arrow">↗</span></div>)}</div>
+        <div className="section-top"><div><div className="eyebrow">MARKET COVERAGE</div><h2>Designed to grow<br />across borders.</h2></div><p>Ghana and Nigeria are enabled in the VerifyHub workspace. Live service inventory and purchases will appear only after supplier availability and permitted use cases are confirmed.</p></div>
+        <div className="market-grid">{markets.map((m) => <div className="market-card" key={m.code}><span className="market-flag">{m.flag}</span><span><b>{m.name}</b><small>{m.code} · Market enabled</small></span><span className="market-arrow">↗</span></div>)}</div>
       </section>
 
       <section className="process-section" id="how"><div className="wrap"><div className="eyebrow">HOW VERIFYHUB WORKS</div><h2>Three steps.<br /><em>One simple flow.</em></h2><div className="process-grid"><article><span className="step-no">01</span><div className="step-icon">＋</div><h3>Create your account</h3><p>Sign up to access your personal workspace and keep your activity together.</p></article><article><span className="step-no">02</span><div className="step-icon">⌕</div><h3>Choose a supported option</h3><p>When service launches, browse supplier-confirmed countries and permitted services.</p></article><article><span className="step-no">03</span><div className="step-icon">✉</div><h3>Track your message</h3><p>Follow the order status and view received messages from your workspace.</p></article></div></div></section>
