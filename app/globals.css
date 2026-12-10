@@ -212,3 +212,42 @@
  .service-preview-grid{grid-template-columns:1fr 1fr}
  .service-featured{grid-column:span 2}
 }
+
+
+/* VerifyHub administrator workspace */
+main.dashboard-shell{min-height:100vh;background:#f4f7f4;color:#182d23;padding-bottom:56px}
+.dashboard-shell .nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e5ece6;background:#fff;max-width:none;padding:0 max(5vw,24px);box-shadow:0 3px 18px #153c2810}
+.dashboard-shell .brand{font:800 22px Manrope,sans-serif;color:#173c2d;text-decoration:none;display:flex;align-items:center;gap:5px}
+.dashboard-shell .brand>span:last-child{color:#159765}
+.dashboard-shell .brand-mark{width:35px;height:35px;border-radius:11px;background:#0e5b3d;color:#fff;display:grid;place-items:center;margin-right:7px;font:800 17px Manrope}
+.dashboard-shell .login{background:#e8f5ed;color:#126544;border:1px solid #d3eadb;padding:10px 15px;border-radius:11px;text-decoration:none;font-size:12px;font-weight:800}
+.dashboard-shell .dashboard-content{max-width:1240px;padding:36px 24px 0}
+.dashboard-shell .eyebrow,.dashboard-shell .mini-label{font-size:9px;letter-spacing:1.5px;font-weight:800;color:#17845b}
+.dashboard-shell h1{font:800 clamp(30px,4vw,43px)/1.1 Manrope,sans-serif;letter-spacing:-1.8px;color:#193b2b;margin:10px 0}
+.dashboard-shell .hero-text{max-width:760px;font-size:13px;line-height:1.75;color:#7c8a80;margin:0 0 25px}
+.dashboard-shell .dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}
+.dashboard-shell .dashboard-panel{background:#fff;border:1px solid #e4ece6;border-radius:17px;padding:21px;margin:0 0 16px;box-shadow:0 8px 24px #173c2b0b}
+.dashboard-shell .dashboard-grid .dashboard-panel{position:relative;overflow:hidden;min-height:142px;margin:0;padding:20px}
+.dashboard-shell .dashboard-grid .dashboard-panel h2{font:800 31px Manrope,sans-serif;letter-spacing:-1px;color:#173d2c;margin:16px 0 4px}
+.dashboard-shell .dashboard-grid .dashboard-panel p{font-size:10px;color:#829087;margin:0;line-height:1.5}
+.dashboard-shell .dashboard-grid .dashboard-panel>i{position:absolute;right:18px;top:17px;width:34px;height:34px;border-radius:11px;background:#e9f6ee;color:#158557;font-style:normal;display:grid;place-items:center;font-size:17px}
+.dashboard-shell .dashboard-panel:not(.dashboard-grid .dashboard-panel) h2{font:750 18px Manrope,sans-serif;color:#1c3a2b;margin:9px 0 16px}
+.dashboard-shell .table-wrap{overflow-x:auto;border:1px solid #eaf0eb;border-radius:12px}
+.dashboard-shell table{width:100%;border-collapse:collapse;min-width:640px;background:#fff}
+.dashboard-shell th{background:#f7faf7;color:#89968d;font-size:8px;letter-spacing:1px;text-align:left;padding:13px 14px;font-weight:800}
+.dashboard-shell td{padding:14px;border-top:1px solid #edf1ed;color:#4d6054;font-size:11px;white-space:nowrap}
+.dashboard-shell tbody tr:hover{background:#fbfdfb}
+.dashboard-shell .dashboard-panel>p{font-size:11px;line-height:1.7;color:#7c8a80}
+.dashboard-shell .dashboard-note{font-size:10px;color:#87948b;margin-top:24px}
+.dashboard-shell .dashboard-note a{color:#16784f;text-decoration:none}
+@media(max-width:900px){.dashboard-shell .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ .dashboard-shell .nav{height:66px;padding:0 16px}
+ .dashboard-shell .brand{font-size:19px}
+ .dashboard-shell .dashboard-content{padding:26px 15px 0}
+ .dashboard-shell .dashboard-grid{grid-template-columns:1fr;gap:9px}
+ .dashboard-shell .dashboard-grid .dashboard-panel{min-height:120px;padding:17px}
+ .dashboard-shell .dashboard-panel{padding:16px;border-radius:14px}
+ .dashboard-shell h1{font-size:31px}
+ .dashboard-shell .hero-text{font-size:12px}
+}
