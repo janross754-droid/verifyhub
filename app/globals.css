@@ -42,7 +42,7 @@
 .section-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px;gap:35px}
 .section-top h2,.trust-section h2{font:800 40px/1.13 Manrope;letter-spacing:-1.8px;margin:14px 0 0}
 .section-top>p{max-width:390px;font-size:12px;line-height:1.8;color:#7c8a80}
-.market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .market-card{display:flex;align-items:center;gap:14px;background:white;border:1px solid #e8eee9;border-radius:14px;padding:19px;transition:transform .2s,border-color .2s}
 .market-card:hover{transform:translateY(-3px);border-color:#b8ddc8}
 .market-flag{font-size:25px}.market-card b{display:block;font-size:12px}.market-card small{display:block;color:#9aa59e;font-size:10px;margin-top:5px}.market-arrow{margin-left:auto;color:#9aa99f}
