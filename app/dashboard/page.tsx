@@ -6,30 +6,98 @@ import SignOutButton from "@/components/sign-out-button";
 
 export const dynamic = "force-dynamic";
 
+type OrderRow = {
+  id: string;
+  status: string;
+  price: string | number;
+  currency: string;
+  created_at: Date | string;
+  expires_at: Date | string | null;
+};
+
+function money(value: string | number, currency: string) {
+  const amount = Number(value);
+  return Number.isFinite(amount)
+    ? new Intl.NumberFormat("en", { style: "currency", currency: currency.trim() || "USD" }).format(amount)
+    : "—";
+}
+
 export default async function DashboardPage() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/login");
-  const roleResult = await dbPool.query(`SELECT role FROM public."user" WHERE id = $1 LIMIT 1`, [session.user.id]);
-  const isAdmin = roleResult.rows[0]?.role === "admin";
+
+  const [roleResult, orderResult] = await Promise.all([
+    dbPool.query(`SELECT role, "emailVerified", "createdAt" FROM public."user" WHERE id = $1 LIMIT 1`, [session.user.id]),
+    dbPool.query(`
+      SELECT id, status, price, currency, created_at, expires_at
+      FROM public.verification_orders
+      WHERE customer_ref = $1
+      ORDER BY created_at DESC
+      LIMIT 8
+    `, [session.user.id])
+  ]);
+
+  const user = roleResult.rows[0];
+  const isAdmin = user?.role === "admin";
+  const orders = orderResult.rows as OrderRow[];
+  const firstName = (session.user.name || "there").trim().split(/\s+/)[0];
 
   return (
-    <main className="workspace-shell">
-      <nav className="nav wrap workspace-nav">
+    <main className="customer-shell">
+      <nav className="customer-nav wrap">
         <Link className="brand" href="/"><span className="brand-mark">V</span> Verify<span>Hub</span></Link>
-        <div className="nav-actions">{isAdmin && <Link className="admin-shortcut" href="/admin">Admin control centre ↗</Link>}<SignOutButton /></div>
+        <div className="customer-nav-actions">
+          {isAdmin && <Link className="admin-shortcut" href="/admin">Admin control centre ↗</Link>}
+          <span className="nav-account">{session.user.email}</span>
+          <SignOutButton />
+        </div>
       </nav>
-      <section className="workspace wrap">
-        <div className="workspace-welcome">
-          <div><div className="eyebrow"><span className="pulse" /> YOUR PRIVATE WORKSPACE</div><h1>Good to have you<br />here.</h1><p>Manage your VerifyHub account and keep track of your verification activity in one place.</p></div>
-          <div className="welcome-art"><div className="welcome-orbit">V</div><span>YOUR ACCOUNT<br />YOUR ACTIVITY</span></div>
+
+      <section className="customer-dashboard wrap">
+        <div className="customer-heading">
+          <div>
+            <div className="eyebrow"><span className="pulse" /> CUSTOMER WORKSPACE</div>
+            <h1>Welcome back, {firstName}.</h1>
+            <p>Your account, verification activity and service updates — together in one place.</p>
+          </div>
+          <div className="customer-account-chip"><span className="customer-avatar">{firstName.charAt(0).toUpperCase()}</span><span><b>{session.user.name || "VerifyHub member"}</b><small>{user?.emailVerified ? "Email verified" : "Account email not verified"}</small></span><i className={user?.emailVerified ? "verified-dot" : "pending-dot"} /></div>
         </div>
-        <div className="workspace-grid">
-          <article className="workspace-card profile-card"><div className="card-top"><span className="mini-label">ACCOUNT PROFILE</span><span className="card-icon">◉</span></div><h2>{session.user.name || "Your account"}</h2><p>{session.user.email}</p><div className="profile-status"><i /> Signed in securely</div></article>
-          <article className="workspace-card status-card"><div className="card-top"><span className="mini-label">VERIFICATION ORDERS</span><span className="card-icon">⌁</span></div><div className="status-number">—</div><h2>Ordering is not live yet</h2><p>We’re completing supplier approval and service checks before accepting orders.</p><span className="status-pill">Coming soon</span></article>
-          <article className="workspace-card wallet-card"><div className="card-top"><span className="mini-label">WALLET</span><span className="card-icon">◇</span></div><div className="status-number">$0.00</div><h2>Payments unavailable</h2><p>No deposits or charges can be made while payment setup is pending.</p><span className="status-pill muted-pill">Not activated</span></article>
+
+        <div className="customer-status-banner">
+          <div className="status-banner-icon">i</div>
+          <div><b>Customer ordering is not open yet</b><p>We’re completing supplier connection and order-delivery checks. You cannot be charged while purchases are disabled.</p></div>
+          <span className="coming-soon-label">PRE-LAUNCH</span>
         </div>
-        <section className="workspace-next"><div><div className="eyebrow">WHAT HAPPENS NEXT</div><h2>Your dashboard is ready.<br />Live services are being prepared.</h2><p>We’ll activate ordering only after supplier permissions, reliable message delivery and secure payment processing have been verified.</p></div><div className="next-checks"><div><span>01</span><b>Supplier approval</b><small>Confirm authorised services and coverage</small></div><div><span>02</span><b>Payment setup</b><small>Enable secure checkout after approval</small></div><div><span>03</span><b>Live order testing</b><small>Verify delivery and support workflows</small></div></div></section>
-        <div className="workspace-footer"><p>Use VerifyHub only for lawful, authorised verification. <Link href="/terms">Read our terms</Link>.</p><Link href="/">← Back to homepage</Link></div>
+
+        <div className="customer-stat-grid">
+          <article className="customer-stat-card"><div className="stat-card-top"><span>YOUR ORDERS</span><span className="stat-icon">▤</span></div><strong>{orders.length}</strong><small>Recent orders on this account</small></article>
+          <article className="customer-stat-card"><div className="stat-card-top"><span>ORDERING STATUS</span><span className="stat-icon">⌁</span></div><strong className="stat-word">Coming soon</strong><small>Live number orders are disabled</small></article>
+          <article className="customer-stat-card"><div className="stat-card-top"><span>WALLET & PAYMENTS</span><span className="stat-icon">◇</span></div><strong className="stat-word">Inactive</strong><small>No deposits or customer charges</small></article>
+        </div>
+
+        <section className="customer-panel orders-panel">
+          <div className="customer-panel-heading"><div><div className="eyebrow">ACTIVITY</div><h2>Your verification orders</h2><p>Recent orders linked to your account.</p></div><span className="panel-count">{orders.length} shown</span></div>
+          {orders.length === 0 ? (
+            <div className="customer-empty-state"><div className="empty-order-icon">▤</div><b>No orders yet</b><p>When ordering becomes available, your order details and status updates will appear here.</p><span className="disabled-action">New orders temporarily unavailable</span></div>
+          ) : (
+            <div className="customer-orders-list">
+              {orders.map((order) => (
+                <div className="customer-order-row" key={order.id}>
+                  <div className="order-id-block"><span className="order-mini-icon">#</span><span><b>Order {order.id.slice(0, 8).toUpperCase()}</b><small>{new Date(order.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</small></span></div>
+                  <span className={`order-status status-${order.status.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{order.status.replace(/[_-]+/g, " ")}</span>
+                  <b className="order-amount">{money(order.price, order.currency)}</b>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <div className="customer-lower-grid">
+          <section className="customer-panel account-panel"><div className="eyebrow">ACCOUNT DETAILS</div><h2>Your profile</h2><div className="account-detail"><span>Full name</span><b>{session.user.name || "Not provided"}</b></div><div className="account-detail"><span>Email address</span><b>{session.user.email}</b></div><div className="account-detail"><span>Account status</span><b className="account-active">● Active session</b></div><div className="account-detail"><span>Member since</span><b>{user?.createdAt ? new Date(user.createdAt).toLocaleDateString("en-GB", { dateStyle: "medium" }) : "—"}</b></div></section>
+          <section className="customer-panel safety-panel"><div className="safety-panel-icon">✳</div><div className="eyebrow">YOUR PRIVACY MATTERS</div><h2>Keep your account secure.</h2><p>Never share your password or verification messages. Use VerifyHub only for lawful verification you are authorised to complete.</p><div className="safety-links"><Link href="/privacy">Privacy policy ↗</Link><Link href="/terms">Terms of service ↗</Link></div></section>
+        </div>
+
+        <footer className="customer-footer"><span>© {new Date().getFullYear()} VerifyHub</span><Link href="/">Back to homepage</Link></footer>
       </section>
     </main>
   );
