@@ -1,3 +1,4 @@
+// SafeCode sandbox-only connector. Live credentials are intentionally rejected.
 const BASE_URL = "https://api.safecode.vip/v1";
 
 export class SafeCodeError extends Error {
