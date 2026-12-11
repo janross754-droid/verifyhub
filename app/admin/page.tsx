@@ -64,7 +64,7 @@ export default async function AdminPage() {
       ORDER BY created_at DESC
       LIMIT 20
     `),
-    dbPool.query(`SELECT id, name, iso2, enabled FROM public.countries ORDER BY name`),
+    dbPool.query(`SELECT id, name, iso2, enabled FROM public.countries WHERE iso2 IN ('GH', 'NG') ORDER BY CASE iso2 WHEN 'GH' THEN 1 WHEN 'NG' THEN 2 END`),
     dbPool.query(`SELECT id, name, enabled FROM public.verification_services ORDER BY name`)
   ]);
   const routes = routeResult.rows;
@@ -180,7 +180,7 @@ export default async function AdminPage() {
         <div className="dashboard-panel">
           <span className="mini-label">MARKET CONFIGURATION</span>
           <h2>Country availability</h2>
-          <p>These are the markets configured for the customer workspace. A country being enabled does not mean supplier inventory or purchasing is live.</p>
+          <p>VerifyHub is designed for customers in Ghana and Nigeria. These are the only customer markets shown here. Market access does not mean supplier inventory or purchasing is live.</p>
           <div className="table-wrap"><table>
             <thead><tr><th>Country</th><th>Code</th><th>Workspace status</th></tr></thead>
             <tbody>{countries.map((country: { id: number; name: string; iso2: string; enabled: boolean }) => (
