@@ -16,7 +16,9 @@ export const auth = betterAuth({
   trustedOrigins: [
     "https://verifyhub-sable.vercel.app",
     "https://verifyhub-git-safecode-sandbox-test-dasvira.vercel.app",
-    "https://verifyhub-9zxmeanm8-dasvira.vercel.app"
+    "https://verifyhub-9zxmeanm8-dasvira.vercel.app",
+    ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
+    ...(process.env.VERCEL_BRANCH_URL ? [`https://${process.env.VERCEL_BRANCH_URL}`] : [])
   ],
   emailAndPassword: {
     enabled: true,
